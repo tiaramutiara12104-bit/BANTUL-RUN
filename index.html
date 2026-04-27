@@ -1,234 +1,202 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BFR 2026 Bantul Fun Run</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BFR 2026 – Event Organizer Professional</title>
+<meta name="description" content="BFR 2026 Bantul Fun Run – Reschedule 5 Juli 2026. 5K & 10K. Start/Finish Lapangan Paseban.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-body{
-    background:#0f172a;
-    color:#fff;
-    overflow-x:hidden;
-}
-
-.hero{
-    position:relative;
-    height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    background:linear-gradient(to bottom right,#ff512f,#1a9c5f);
-}
-
-.hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:url('poster.jpg') center/cover no-repeat;
-    opacity:0.25;
-}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-    padding:20px;
-    max-width:1000px;
-}
-
-.hero h1{
-    font-size:4rem;
-    font-weight:800;
-    letter-spacing:2px;
-}
-
-.hero h2{
-    font-size:1.5rem;
-    margin-top:10px;
-    font-weight:400;
-}
-
-.countdown{
-    margin-top:40px;
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.time-box{
-    background:rgba(255,255,255,0.1);
-    backdrop-filter:blur(10px);
-    padding:20px 30px;
-    border-radius:15px;
-    min-width:120px;
-    transition:0.3s;
-}
-
-.time-box:hover{
-    transform:translateY(-5px);
-    background:rgba(255,255,255,0.2);
-}
-
-.time-box h3{
-    font-size:2.5rem;
-}
-
-.time-box span{
-    font-size:0.9rem;
-    opacity:0.8;
-}
-
-.btn{
-    margin-top:40px;
-    display:inline-block;
-    padding:15px 40px;
-    border-radius:50px;
-    background:#fff;
-    color:#111;
-    font-weight:600;
-    text-decoration:none;
-    transition:0.3s;
-}
-
-.btn:hover{
-    background:#000;
-    color:#fff;
-}
-
-.section{
-    padding:80px 20px;
-    text-align:center;
-}
-
-.section h2{
-    font-size:2.5rem;
-    margin-bottom:20px;
-}
-
-.categories{
-    display:flex;
-    justify-content:center;
-    gap:40px;
-    margin-top:30px;
-    flex-wrap:wrap;
-}
-
-.card{
-    background:#1e293b;
-    padding:40px;
-    border-radius:20px;
-    width:250px;
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-10px);
-    background:#334155;
-}
-
-.footer{
-    padding:30px;
-    text-align:center;
-    background:#020617;
-    font-size:0.9rem;
-    opacity:0.7;
-}
-
-@media(max-width:768px){
-    .hero h1{
-        font-size:2.5rem;
-    }
-}
+:root{--primary:#00f5ff;--dark:#0b1020;--glass:rgba(255,255,255,.08)}
+*{box-sizing:border-box} body{margin:0;font-family:Poppins,sans-serif;background:var(--dark);color:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:Orbitron,sans-serif;margin:0}
+canvas#bg{position:fixed;inset:0;z-index:-1}
+.container{max-width:1100px;margin:auto;padding:20px}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.glass{background:var(--glass);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 0 40px rgba(0,255,255,.15)}
+.poster{width:320px;height:440px;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.poster img{width:100%;height:100%;object-fit:cover}
+.small{opacity:.7;font-size:.9rem}
+.countdown{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.time{padding:16px 18px;border-radius:18px;min-width:90px;text-align:center}
+.time b{font-size:1.8rem;display:block}
+.btn{padding:12px 26px;border:none;border-radius:28px;background:var(--primary);color:#001;font-weight:700;cursor:pointer}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.card{padding:22px;border-radius:20px}
+.section{padding:80px 0}
+input,select{width:100%;padding:10px;border-radius:10px;border:none;margin:8px 0}
+.table{width:100%;border-collapse:collapse;font-size:.9rem}
+.table th,.table td{border-bottom:1px solid rgba(255,255,255,.1);padding:8px;text-align:left}
+.wa{position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;padding:12px 18px;border-radius:40px;text-decoration:none;font-weight:700}
+footer{padding:30px;text-align:center;opacity:.6}
+@media(max-width:768px){.poster{width:260px;height:360px}}
 </style>
 </head>
-
 <body>
 
-<section class="hero">
-    <div class="hero-content">
-        <h1>BFR 2026</h1>
-        <h2>Bantul Fun Run</h2>
-        <h2>Reschedule • 5 Juli 2026</h2>
+<canvas id="bg"></canvas>
 
-        <div class="countdown">
-            <div class="time-box">
-                <h3 id="days">00</h3>
-                <span>Hari</span>
-            </div>
-            <div class="time-box">
-                <h3 id="hours">00</h3>
-                <span>Jam</span>
-            </div>
-            <div class="time-box">
-                <h3 id="minutes">00</h3>
-                <span>Menit</span>
-            </div>
-            <div class="time-box">
-                <h3 id="seconds">00</h3>
-                <span>Detik</span>
-            </div>
-        </div>
+<div class="container hero">
+  <div class="poster glass" onclick="upload.click()">
+    <span class="small">Klik / Drag Poster Anda</span>
+    <input type="file" id="upload" accept="image/*" hidden>
+  </div>
 
-        <a href="#info" class="btn">Lihat Detail Event</a>
-    </div>
-</section>
+  <h1>BFR 2026</h1>
+  <div>Reschedule <b>5 Juli 2026</b> • 5K & 10K • Start/Finish Lapangan Paseban</div>
 
-<section class="section" id="info">
-    <h2>Informasi Event</h2>
-    <p>
-        Sehubungan dengan program Pemerintah Daerah terkait renovasi dan penataan kawasan Lapangan Paseban tahun 2026,
-        demi kelancaran dan kenyamanan bersama, BFR 2026 yang semula dijadwalkan pada 28 Juni 2026
-        diundur menjadi <strong>5 Juli 2026</strong>.
-    </p>
+  <div class="countdown">
+    <div class="time glass"><b id="d">00</b>Hari</div>
+    <div class="time glass"><b id="h">00</b>Jam</div>
+    <div class="time glass"><b id="m">00</b>Menit</div>
+    <div class="time glass"><b id="s">00</b>Detik</div>
+  </div>
 
-    <div class="categories">
-        <div class="card">
-            <h2>5K</h2>
-            <p>Kategori Fun Run</p>
-        </div>
-        <div class="card">
-            <h2>10K</h2>
-            <p>Kategori Competitive</p>
-        </div>
-    </div>
-
-    <p style="margin-top:40px;">
-        Start & Finish: Lapangan Paseban
-    </p>
-</section>
-
-<div class="footer">
-    © 2026 BFR Bantul Fun Run • All Rights Reserved
+  <button class="btn" onclick="document.getElementById('reg').scrollIntoView({behavior:'smooth'})">Daftar Sekarang</button>
 </div>
 
+<div class="container section" id="reg">
+  <div class="row">
+    <div class="card glass" style="flex:1;min-width:280px">
+      <h2>Form Pendaftaran</h2>
+      <input id="name" placeholder="Nama Lengkap">
+      <input id="email" type="email" placeholder="Email">
+      <select id="category">
+        <option value="5K">5K</option>
+        <option value="10K">10K</option>
+      </select>
+      <button class="btn" onclick="register()">Simpan Peserta</button>
+      <button class="btn" onclick="generateTicket()" style="margin-top:8px;background:#fff">Generate E-Ticket</button>
+      <button class="btn" onclick="exportCSV()" style="margin-top:8px">Export CSV</button>
+    </div>
+
+    <div class="card glass" style="flex:1;min-width:280px">
+      <h2>Data Peserta</h2>
+      <table class="table" id="table">
+        <thead><tr><th>No</th><th>Nama</th><th>Kategori</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<a class="wa" href="https://wa.me/6280000000000" target="_blank">WhatsApp</a>
+<footer>© 2026 BFR Bantul Fun Run • Event Organizer Professional</footer>
+
 <script>
-const eventDate = new Date("July 5, 2026 00:00:00").getTime();
+/* Poster Upload */
+const upload=document.getElementById("upload");
+const poster=document.querySelector(".poster");
+upload.addEventListener("change",()=>{
+ const f=upload.files[0];
+ if(!f)return;
+ const r=new FileReader();
+ r.onload=e=>poster.innerHTML=`<img src="${e.target.result}">`;
+ r.readAsDataURL(f);
+});
 
-setInterval(function(){
-    const now = new Date().getTime();
-    const distance = eventDate - now;
+/* Countdown WIB */
+const eventDate=new Date("2026-07-05T00:00:00+07:00").getTime();
+setInterval(()=>{
+ const now=new Date().getTime();
+ const diff=eventDate-now;
+ if(diff<=0){confetti();return;}
+ d.innerText=Math.floor(diff/86400000);
+ h.innerText=Math.floor(diff%86400000/3600000);
+ m.innerText=Math.floor(diff%3600000/60000);
+ s.innerText=Math.floor(diff%60000/1000);
+},1000);
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+/* Registration Storage */
+function register(){
+ const name=document.getElementById("name").value;
+ const email=document.getElementById("email").value;
+ const cat=document.getElementById("category").value;
+ if(!name||!email)return alert("Lengkapi data");
+ let data=JSON.parse(localStorage.getItem("bfr"))||[];
+ data.push({name,email,cat});
+ localStorage.setItem("bfr",JSON.stringify(data));
+ render();
+ alert("Peserta tersimpan");
+}
 
-    document.getElementById("days").innerHTML = days;
-    document.getElementById("hours").innerHTML = hours;
-    document.getElementById("minutes").innerHTML = minutes;
-    document.getElementById("seconds").innerHTML = seconds;
-}, 1000);
+function render(){
+ const tbody=document.querySelector("#table tbody");
+ tbody.innerHTML="";
+ let data=JSON.parse(localStorage.getItem("bfr"))||[];
+ data.forEach((p,i)=>{
+  tbody.innerHTML+=`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.cat}</td></tr>`;
+ });
+}
+render();
+
+/* Export CSV */
+function exportCSV(){
+ let data=JSON.parse(localStorage.getItem("bfr"))||[];
+ let csv="No,Nama,Kategori\n";
+ data.forEach((p,i)=>csv+=`${i+1},${p.name},${p.cat}\n`);
+ const blob=new Blob([csv],{type:"text/csv"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="peserta_bfr2026.csv";
+ a.click();
+}
+
+/* Generate PDF Ticket */
+async function generateTicket(){
+ const { jsPDF }=window.jspdf;
+ let doc=new jsPDF();
+ let name=document.getElementById("name").value;
+ let cat=document.getElementById("category").value;
+ let ticketID="BFR"+Date.now();
+ doc.text("BFR 2026 Bantul Fun Run",20,20);
+ doc.text("Nama: "+name,20,35);
+ doc.text("Kategori: "+cat,20,45);
+ doc.text("Ticket ID: "+ticketID,20,55);
+ doc.save("e-ticket-"+ticketID+".pdf");
+}
+
+/* Confetti */
+function confetti(){
+ for(let i=0;i<120;i++){
+  let div=document.createElement("div");
+  div.style.position="fixed";
+  div.style.width="6px";
+  div.style.height="6px";
+  div.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+  div.style.left=Math.random()*100+"vw";
+  div.style.top="-10px";
+  div.style.opacity=1;
+  document.body.appendChild(div);
+  let fall=setInterval(()=>{
+   div.style.top=parseInt(div.style.top)+5+"px";
+   if(parseInt(div.style.top)>window.innerHeight){
+    clearInterval(fall);div.remove();
+   }
+  },20);
+ }
+}
+
+/* Particle Background */
+const c=document.getElementById("bg");
+const ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+for(let i=0;i<80;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+function anim(){
+ ctx.clearRect(0,0,c.width,c.height);
+ p.forEach(o=>{
+  ctx.beginPath();
+  ctx.arc(o.x,o.y,o.r,0,6.28);
+  ctx.fillStyle="rgba(0,255,255,.6)";
+  ctx.fill();
+  o.y+=.5;if(o.y>c.height)o.y=0;
+ });
+ requestAnimationFrame(anim);
+}
+anim();
 </script>
 
 </body>
